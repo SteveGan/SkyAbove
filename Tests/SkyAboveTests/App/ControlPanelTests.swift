@@ -4,6 +4,51 @@ import Testing
 
 @MainActor
 struct ControlPanelTests {
+    @Test func commandQQuitsAndCommandWClosesOnlyTheWindow() throws {
+        _ = NSApplication.shared
+        let menu = try #require(ControlPanel.makeMainMenu().items.first?.submenu)
+        let quitCommands = menu.items.filter { $0.keyEquivalent == "q" }
+        #expect(quitCommands.count == 1)
+        let quit = try #require(quitCommands.first)
+        #expect(quit.keyEquivalentModifierMask == .command)
+        #expect(quit.action == #selector(NSApplication.terminate(_:)))
+        #expect(quit.target === NSApp)
+        let close = try #require(menu.items.first { $0.keyEquivalent == "w" })
+        #expect(close.keyEquivalentModifierMask == .command)
+        #expect(close.action == #selector(NSWindow.performClose(_:)))
+    }
+
+    @Test func statusMenuSeparatesWallpaperControlFromQuitting() throws {
+        let app = NSApplication.shared
+        let previousMenu = app.mainMenu
+        defer { app.mainMenu = previousMenu }
+        let suite = "SkyAbove.test.\(UUID())"
+        let defaults = try #require(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let model = try AppModel(atlas: MapData(), defaults: defaults, makeDesktops: { [] })
+        defer { model.stop() }
+        let panel = ControlPanel(model: model, updates: nil)
+        let menu = panel.makeStatusMenu()
+        let settings = try #require(menu.item(withTitle: "Settings…"))
+        #expect(settings.target === panel)
+        let quit = try #require(menu.item(withTitle: "Quit SkyAbove"))
+        #expect(quit.action == #selector(NSApplication.terminate(_:)))
+        #expect(quit.target === app)
+        #expect(quit.keyEquivalent == "q")
+        #expect(quit.keyEquivalentModifierMask == .command)
+
+        let off = try #require(menu.item(withTitle: "Turn Off Wallpaper"))
+        #expect(off.keyEquivalent.isEmpty)
+        menu.performActionForItem(at: menu.index(of: off))
+        #expect(model.settings.wallpaperEnabled == false)
+        #expect(Preferences.load(from: defaults).wallpaperEnabled == false)
+        let updated = panel.makeStatusMenu()
+        let on = try #require(updated.item(withTitle: "Turn On Wallpaper"))
+        updated.performActionForItem(at: updated.index(of: on))
+        #expect(model.settings.wallpaperEnabled)
+        #expect(Preferences.load(from: defaults).wallpaperEnabled)
+    }
+
     @Test(arguments: [1, 2])
     func menuBarShowsAnUprightHollowAirplaneWithoutARing(_ scale: Int) throws {
         _ = NSApplication.shared

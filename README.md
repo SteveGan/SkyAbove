@@ -8,7 +8,9 @@ Flight reports come from [adsb.fi](https://adsb.fi/) and satellite elements from
 
 ## Getting started
 
-SkyAbove requires a Mac with Apple silicon running macOS 14 or later. [Build from source](Scripts/build-app.sh) or, when available, download the signed `SkyAbove-<version>.zip` from [GitHub Releases](https://github.com/SteveGan/SkyAbove/releases). Unzip it and move SkyAbove.app to Applications.
+SkyAbove requires a Mac with Apple silicon running macOS 14 or later. [Build from source](Scripts/build-app.sh) or download the DMG from the [latest GitHub release](https://github.com/SteveGan/SkyAbove/releases/latest). Open the disk image and drag SkyAbove to Applications. The current build uses an ad hoc signature and has no Apple notarization. See the release notes for installation details.
+
+Click the airplane in the menu bar to show or hide settings. Right-click it for the wallpaper switch and **Quit SkyAbove**. With settings active, **⌘W** closes the window and **⌘Q** quits the app. Quitting preserves the wallpaper setting for the next launch.
 
 ![Seattle in Explore with a satellite ground track visible on hover](Documentation/Screenshots/explore.webp)
 

@@ -24,9 +24,10 @@ final class ControlPanel: NSObject, NSWindowDelegate {
                 if let button { Self.setReminder(version, on: button) }
             }
             button.target = self
-            button.action = #selector(toggle)
+            button.action = #selector(handleStatusClick(_:))
+            button.sendAction(on: [.leftMouseUp, .rightMouseUp])
         }
-        setupShortcuts()
+        NSApp.mainMenu = Self.makeMainMenu()
     }
 
     static func setReminder(_ version: String?, on button: NSStatusBarButton) {
@@ -89,9 +90,17 @@ final class ControlPanel: NSObject, NSWindowDelegate {
         }
     }
 
-    @objc private func toggle() {
-        let samePress = NSApp.currentEvent?.type == .leftMouseUp && statusPressAtResign == Self.leftPressCount
+    @objc private func handleStatusClick(_ button: NSStatusBarButton) {
+        let event = NSApp.currentEvent
+        let samePress = event?.type == .leftMouseUp && statusPressAtResign == Self.leftPressCount
         statusPressAtResign = nil
+        if event?.type == .rightMouseUp || (event?.type == .leftMouseUp && event?.modifierFlags.contains(.control) == true) {
+            // Attach the native menu only for this click so a left click still toggles the panel.
+            status.menu = makeStatusMenu()
+            defer { status.menu = nil }
+            button.performClick(nil)
+            return
+        }
         if window.isVisible && (window.isKeyWindow || samePress) {
             window.orderOut(nil)
             updateVisibility()
@@ -141,17 +150,35 @@ final class ControlPanel: NSObject, NSWindowDelegate {
         model.setPanelVisible(window.isVisible && window.occlusionState.contains(.visible))
     }
 
-    @objc private func turnOffWallpaper() {
-        model.settings.wallpaperEnabled = false
+    @objc private func showSettings() {
+        show(fromStatusItem: true)
     }
 
-    private func setupShortcuts() {
+    @objc private func toggleWallpaper() {
+        model.settings.wallpaperEnabled.toggle()
+    }
+
+    func makeStatusMenu() -> NSMenu {
+        let menu = NSMenu()
+        menu.addItem(withTitle: "Settings…", action: #selector(showSettings), keyEquivalent: "").target = self
+        let title = model.settings.wallpaperEnabled ? "Turn Off Wallpaper" : "Turn On Wallpaper"
+        menu.addItem(withTitle: title, action: #selector(toggleWallpaper), keyEquivalent: "").target = self
+        menu.addItem(.separator())
+        menu.addItem(Self.quitItem())
+        return menu
+    }
+
+    private static func quitItem() -> NSMenuItem {
+        let item = NSMenuItem(title: "Quit SkyAbove", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        item.target = NSApp
+        return item
+    }
+
+    static func makeMainMenu() -> NSMenu {
         let main = NSMenu()
         let app = NSMenu()
         app.addItem(withTitle: "Close", action: #selector(NSWindow.performClose(_:)), keyEquivalent: "w")
-        app.addItem(withTitle: "Turn Off Wallpaper", action: #selector(turnOffWallpaper), keyEquivalent: "q").target = self
-        let quit = app.addItem(withTitle: "Quit SkyAbove", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
-        quit.keyEquivalentModifierMask = [.command, .option]
+        app.addItem(quitItem())
         let first = NSMenuItem()
         first.submenu = app
         main.addItem(first)
@@ -163,6 +190,6 @@ final class ControlPanel: NSObject, NSWindowDelegate {
         let second = NSMenuItem()
         second.submenu = edit
         main.addItem(second)
-        NSApp.mainMenu = main
+        return main
     }
 }
