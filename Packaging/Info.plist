@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleDevelopmentRegion</key>
+    <string>en</string>
+    <key>CFBundleName</key>
+    <string>SkyAbove</string>
+    <key>CFBundleDisplayName</key>
+    <string>SkyAbove</string>
+    <key>CFBundleExecutable</key>
+    <string>SkyAbove</string>
+    <key>CFBundleIdentifier</key>
+    <string>com.stevegan.SkyAbove</string>
+    <key>CFBundleIconFile</key>
+    <string>SkyAbove.icns</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleInfoDictionaryVersion</key>
+    <string>6.0</string>
+    <key>CFBundleShortVersionString</key>
+    <string>1.0</string>
+    <key>CFBundleVersion</key>
+    <string>8</string>
+    <key>SUFeedURL</key>
+    <string>https://github.com/SteveGan/SkyAbove/releases/latest/download/appcast.xml</string>
+    <key>SUPublicEDKey</key>
+    <string>foeMTTA/adxlLfO8qOsvtsrlIgR0ghLvqMWRvy8+AJM=</string>
+    <key>SUVerifyUpdateBeforeExtraction</key>
+    <true/>
+    <key>SURequireSignedFeed</key>
+    <true/>
+    <key>SURequireFeedBundleIdentifier</key>
+    <true/>
+    <key>SUEnableAutomaticChecks</key>
+    <true/>
+    <key>SUScheduledCheckInterval</key>
+    <integer>86400</integer>
+    <key>SUAutomaticallyUpdate</key>
+    <false/>
+    <key>SUEnableJavaScript</key>
+    <false/>
+    <key>LSMinimumSystemVersion</key>
+    <string>14.0</string>
+    <key>LSApplicationCategoryType</key>
+    <string>public.app-category.utilities</string>
+    <key>LSUIElement</key>
+    <true/>
+    <key>NSHighResolutionCapable</key>
+    <true/>
+    <key>NSLocationUsageDescription</key>
+    <string>Center the wallpaper on this Mac. Apple Maps receives the visible map region. Flights share the center rounded to whole degrees with adsb.fi.</string>
+    <key>NSLocationWhenInUseUsageDescription</key>
+    <string>Center the wallpaper on this Mac. Apple Maps receives the visible map region. Flights share the center rounded to whole degrees with adsb.fi.</string>
+</dict>
+</plist>

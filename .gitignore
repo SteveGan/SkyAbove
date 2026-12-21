@@ -1,0 +1,17 @@
+.build/
+.swiftpm/
+.DS_Store
+build/
+*.xcuserstate
+xcuserdata/
+
+# Local signing credentials and release configuration
+.env
+.env.*
+*.p8
+*.p12
+*.pfx
+*.pem
+*.key
+*.keychain-db
+*.mobileprovision
