@@ -14,7 +14,7 @@ The service requests a compressed CSV, coalesces concurrent callers, and reuses 
 
 ## Follow search
 
-[Follow](../README.md#follow) searches the current catalog on this Mac by name or NORAD number, independently of the map range. Search text stays on the Mac. The shared catalog can refresh if needed. A failed refresh reuses its fallback catalog or error for 30 seconds during typing. The app calculates the selected satellite’s position before switching maps and keeps its NORAD number in subsequent regional scans.
+[Follow](Map.md#following-a-flight-or-satellite) searches the current catalog on this Mac by name or NORAD number, independently of the map range. Search text stays on the Mac. The shared catalog can refresh if needed. A failed refresh reuses its fallback catalog or error for 30 seconds during typing. The app calculates the selected satellite’s position before switching maps and keeps its NORAD number in subsequent regional scans.
 
 Choosing **Follow** on a Watchlist entry matches the name or pattern against the same catalog. Multiple matches and patterns let you select the individual orbit by number. Hiding a highlight leaves this action available.
 
@@ -42,7 +42,7 @@ Both modes match only the display name. SkyAbove uses NORAD numbers internally t
 
 Older Watchlist entries keep their saved names. If an entry contains only a catalog number, SkyAbove converts it to a name the next time the catalog provides one. After a satellite changes names, an exact rule continues to match the saved name.
 
-With **Watchlist** on, the desktop and preview show highlighted satellites on a [colored disc with a pulsing halo](../README.md#watchlist). The symbol is white on the blue disc in light Explore and dark on lighter discs. On the desktop, each highlighted satellite shows its name for the entire pass, even with **Hover labels** off. The preview shows icons only.
+With **Watchlist** on, the desktop and preview show highlighted satellites on a colored disc with a pulsing halo. The symbol is white on the blue disc in light Explore and dark on lighter discs. On the desktop, each highlighted satellite shows its name for the entire pass, even with **Hover labels** off. The preview shows icons only.
 
 Hovering over a highlighted satellite reveals its ground track and temporarily replaces the rounded name badge with the hover label. The badge returns when the label and track disappear.
 

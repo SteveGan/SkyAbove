@@ -51,7 +51,7 @@ Check **Regex** to match part or all of the transmitted call sign, ignoring case
 
 Choosing **Follow** for a saved exact call sign runs a worldwide call sign lookup and includes current local matches. For a regular expression SkyAbove lists only loaded flights with matching call signs. The expression stays on the Mac.
 
-With **Watchlist** on, the desktop and preview show highlighted aircraft on a [colored disc with a pulsing halo](../README.md#watchlist). The aircraft turns inside the disc. On the desktop, a rounded label shows the transmitted call sign for a pattern match. An exact match takes priority and shows the saved call sign. A confirmed hover replaces the label with the usual flight card, which uses the transmitted call sign. The label returns when the card disappears.
+With **Watchlist** on, the desktop and preview show highlighted aircraft on a colored disc with a pulsing halo. The aircraft turns inside the disc. On the desktop, a rounded label shows the transmitted call sign for a pattern match. An exact match takes priority and shows the saved call sign. A confirmed hover replaces the label with the usual flight card, which uses the transmitted call sign. The label returns when the card disappears.
 
 ## Desktop hover details
 
